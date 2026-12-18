@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAPPY Explorer</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 40 40' role='img' aria-label='HAPPY activity rings' xmlns='http://www.w3.org/2000/svg'><g fill='none' stroke-linecap='round' stroke-width='3.8'><circle cx='20' cy='20' r='16' stroke='%23f3b33d' stroke-dasharray='78 23' transform='rotate(-90 20 20)'/><circle cx='20' cy='20' r='12.2' stroke='%23e87983' stroke-dasharray='57 20' transform='rotate(-75 20 20)'/><circle cx='20' cy='20' r='8.4' stroke='%2342ad8a' stroke-dasharray='39 14' transform='rotate(-100 20 20)'/><circle cx='20' cy='20' r='4.8' stroke='%23548bd0' stroke-dasharray='22 9' transform='rotate(-65 20 20)'/></g><circle cx='20' cy='20' r='1.6' fill='%239673cf'/></svg>">
+<style>
+:root{--bg:#f5f4ef;--panel:#fffefa;--panel2:#f7f5ef;--line:#e7e3da;--txt:#292824;--muted:#77746c;--H:#c46a4a;--A:#c18a45;--P1:#6f947c;--P2:#6f879d;--Y:#9a7d9c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-height:100vh}button,select{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:26px 24px}.hidden{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px;padding-bottom:18px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:12px;align-items:center}.mark{background:#c46a4a;color:#fff;border:0;border-radius:12px;width:39px;height:39px;display:grid;place-items:center;font-weight:800;font-size:18px}.brand h1{font-family:Georgia,serif;font-size:20px;font-weight:500;margin:0;letter-spacing:-.3px}.brand small{color:var(--muted);font-size:11px}.pill{border:1px solid var(--line);background:#fffefa;color:#666158;border-radius:99px;padding:8px 12px;font-size:12px}.ghost,.back{border:0;background:none;color:#a65338;text-decoration:none;font-size:12px}.ghost:hover,.back:hover{color:#813d29;text-decoration:underline}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 14px #3a30200a}.schoolhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:12px 0 20px}.schoolhead h2,.chooser h2{font-family:Georgia,serif;font-size:29px;font-weight:500;letter-spacing:-.6px;margin:0}.schoolhead p{color:var(--muted);margin:7px 0 0;font-size:12px}.period{background:#fffefa;color:#4f4b44;border:1px solid var(--line);padding:10px 12px;border-radius:9px}.overview{padding:25px}.topline{display:flex;justify-content:space-between;gap:12px}.topline h3{font-family:Georgia,serif;font-weight:500;margin:0;font-size:19px}.muted{color:var(--muted);font-size:12px}.stage{display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:center;max-width:900px;margin:12px auto}.ring{width:100%;max-width:390px}.ring circle.progress{cursor:pointer;transition:filter .2s}.ring circle.progress:hover{filter:drop-shadow(0 0 5px currentColor)}.ringlist{display:grid;gap:10px}.dim{display:grid;grid-template-columns:11px 1fr auto;gap:12px;align-items:center;text-align:left;padding:14px;background:#fffefa;border:1px solid var(--line);border-radius:11px;color:var(--txt);transition:background .15s,border-color .15s}.dim:hover{background:#f8f5ef;border-color:#d8cfc2}.dot{width:10px;height:10px;border-radius:50%}.dim b{display:block;font-size:13px;font-weight:600}.dim small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.value{font-weight:700;font-size:15px}.base{font-size:11px;color:#8b718c}.foot{border-top:1px solid var(--line);padding-top:14px;margin-top:18px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:10px}
+.detailgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:15px}.detail,.side,.classview{padding:24px}.back{margin-bottom:18px}.titleline{display:flex;justify-content:space-between;align-items:center;gap:12px}.titleleft{display:flex;align-items:center;gap:12px}.symbol{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px}.titleline h2{font-family:Georgia,serif;font-weight:500;margin:0;font-size:26px}.titleline p{margin:4px 0 0;color:var(--muted);font-size:12px}.status{border-radius:99px;padding:7px 10px;background:#f5eee2;color:#8a6535;font-size:11px}.big{font-size:42px;font-weight:650;margin:20px 0 8px;letter-spacing:-1.5px}.track{height:8px;background:#eeeae2;border-radius:99px;overflow:hidden;margin-bottom:22px}.track span{height:100%;display:block;border-radius:99px}.classrows{display:grid;gap:8px}.classrow{display:grid;grid-template-columns:90px 1fr 45px 12px;align-items:center;gap:10px;background:#fffefa;border:1px solid var(--line);border-radius:9px;padding:12px;color:var(--txt);text-align:left}.classrow:hover{background:#f8f5ef;border-color:#d8cfc2}.classrow b{font-size:12px}.classrow strong{font-size:12px}.classrow .track{margin:0;height:7px}.classrow em{font-style:normal;text-align:right;font-size:12px;font-weight:700}.side h3{margin:0 0 10px;font-family:Georgia,serif;font-weight:500;font-size:17px}.side p{color:#625e56;font-size:12px;line-height:1.7}.obs{background:#f8f5ef;border:1px solid #eee8de;padding:14px;border-radius:10px;margin-top:16px}.obs label{font-size:10px;color:#8a8479;text-transform:uppercase;letter-spacing:.8px}.minis{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.mini{background:#fffefa;border:1px solid var(--line);border-radius:99px;padding:7px 10px;color:#5e5a52;font-size:11px}.mini.active{border-color:#c46a4a;background:#fbf1eb;color:#a65338}.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:20px}.kpi{background:#fffefa;border:1px solid var(--line);border-radius:11px;padding:14px}.kpi small{color:var(--muted);font-size:10px}.kpi b{display:block;font-size:18px;margin-top:8px}.observation{background:#f8f5ef;border:1px solid #eee8de;border-radius:11px;padding:15px;margin-top:16px;color:#625e56;font-size:12px;line-height:1.7}
+.chooser{max-width:620px;margin:8vh auto;padding:32px}.chooser h2{margin:0 0 8px}.chooser p{color:var(--muted);line-height:1.6}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.choice{padding:16px;text-align:left;border:1px solid var(--line);background:#fffefa;color:var(--txt);border-radius:11px;transition:background .15s,border-color .15s}.choice:hover{background:#f8f5ef;border-color:#d8cfc2}.choice b{display:block;font-weight:600}.choice small{display:block;color:var(--muted);margin-top:5px}.schoolchoices{display:grid;gap:9px;margin-top:20px}.note{text-align:center;color:#99948a;font-size:10px;margin-top:18px}
+@media(max-width:780px){.app{padding:16px}.stage{grid-template-columns:1fr;gap:12px}.ring{max-width:300px;margin:auto}.ringlist{grid-template-columns:1fr 1fr}.detailgrid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.schoolhead{align-items:start;flex-direction:column}}
+@media(max-width:500px){.ringlist{grid-template-columns:1fr}.choices{grid-template-columns:1fr}.schoolhead h2{font-size:23px}.detail,.side,.classview,.overview{padding:16px}.classrow{grid-template-columns:75px 1fr 38px 10px;gap:7px}header{margin-bottom:22px}}
+
+/* Desktop fit: keep each application screen within a 100% browser viewport. */
+@media (min-width:781px) and (min-height:620px){
+ html,body{height:100%;overflow:hidden}
+ .app{height:100svh;min-height:0;padding:12px 24px 8px;display:flex;flex-direction:column;overflow:hidden}
+ header{flex:0 0 auto;margin-bottom:10px;padding-bottom:10px}
+ .mark{width:34px;height:34px;border-radius:10px}
+ .schoolhead{flex:0 0 auto;margin:3px 0 10px;align-items:center}
+ .schoolhead h2{font-size:25px}
+ .overview{flex:1 1 auto;min-height:0;padding:14px 20px;display:flex;flex-direction:column;justify-content:space-between}
+ .topline h3{font-size:17px}.topline .muted{margin:4px 0 0}
+ .stage{width:100%;max-width:850px;grid-template-columns:minmax(260px,330px) minmax(300px,1fr);gap:26px;margin:4px auto;flex:1 1 auto;min-height:0;}
+ .ring{width:min(100%,330px);max-height:calc(100svh - 270px);justify-self:center;align-self:center}
+ .ringlist{gap:7px}
+ .dim{padding:10px 12px;gap:10px;border-radius:9px}
+ .dim b{font-size:12px}.dim small{font-size:10px}.value{font-size:14px}
+ .foot{margin-top:8px;padding-top:9px}
+ .detailgrid{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:12px}
+ .detail,.side,.classview{padding:16px;min-height:0;overflow:hidden}
+ /* Distribute content through the available viewport instead of leaving panels top-heavy. */
+ .detail{display:flex;flex-direction:column}
+ .detail .titleline,.detail .big,.detail #dmetric,.detail #dtrack,.detail h3{flex:0 0 auto}
+ .detail h3{margin:2px 0 10px!important}
+ .detail .classrows{flex:1 1 auto;min-height:0;grid-template-rows:repeat(5,minmax(48px,1fr));gap:8px}
+ .detail .classrow{height:100%;min-height:48px;padding:10px 12px}
+ .side{display:flex;flex-direction:column}
+ .side h3,.side>p{flex:0 0 auto}
+ .side .obs{flex:1 1 auto;min-height:110px;display:flex;flex-direction:column;justify-content:center}
+ .side .obs p{margin:10px 0 0}
+ .side h3[style*="margin-top"]{margin-top:18px!important}
+ .side .minis{margin-top:12px}
+ .back{margin-bottom:10px}
+ .titleline h2{font-size:23px}
+ .big{font-size:36px;margin:12px 0 5px}
+ .track{margin-bottom:13px}
+ .classrows{gap:6px}
+ .classrow{padding:9px 10px}
+ .side p{line-height:1.5;margin:6px 0}
+ .obs{padding:10px;margin-top:10px}
+ .minis{margin-top:10px;gap:5px}
+ .mini{padding:6px 8px}
+ .classview{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-start}
+ .kpis{gap:8px;margin-top:16px}
+ .kpi{padding:12px}
+ .kpi b{font-size:17px;margin-top:6px}
+ .observation{margin-top:12px;padding:12px}
+ .chooser{margin:auto;max-height:calc(100svh - 100px);overflow:auto;padding:26px 30px}
+ .chooser h2{font-size:27px}
+ .choices{margin-top:16px}
+ .choice{padding:13px}
+ .schoolchoices{gap:7px;margin-top:14px}
+ .note{flex:0 0 auto;margin:5px 0 0;font-size:9px}
+}
+@media (min-width:781px) and (max-height:700px){
+ .app{padding-top:8px;padding-bottom:5px}
+ header{margin-bottom:7px;padding-bottom:7px}
+ .schoolhead{margin:1px 0 7px}
+ .schoolhead h2{font-size:22px}
+ .overview{padding:10px 16px}
+ .stage{grid-template-columns:minmax(230px,285px) minmax(280px,1fr);gap:18px}
+ .ring{max-width:285px;max-height:calc(100svh - 235px)}
+ .dim{padding:8px 10px}
+ .detail,.side,.classview{padding:12px}
+ .detail .classrows{gap:5px;grid-template-rows:repeat(5,minmax(40px,1fr))}
+ .detail .classrow{min-height:40px;padding:7px 9px}
+ .side .obs{min-height:90px}
+ .classrow{padding:7px 9px}
+ .kpis{margin-top:10px}
+ .kpi{padding:9px}
+ .observation{margin-top:9px;padding:9px}
+ .note{display:none}
+}
+
+/* Modern education dashboard theme: crisp blue, teal and neutral surfaces */
+:root{--bg:#f2f6fb;--panel:#ffffff;--panel2:#f7faff;--line:#dce5f0;--txt:#172b4d;--muted:#64748b;--H:#f59e0b;--A:#e35d75;--P1:#0fae91;--P2:#3979d6;--Y:#8b68d8}
+body{background:linear-gradient(135deg,#f3f7fc 0%,#edf3fa 100%);color:var(--txt);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{border-color:#dce5f0}
+.mark{background:#2563eb;border-radius:10px;box-shadow:0 5px 12px #2563eb30}
+.brand h1,.schoolhead h2,.chooser h2,.topline h3,.titleline h2,.side h3{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;letter-spacing:-.45px;color:#172b4d}
+.brand h1{font-size:19px}.schoolhead h2,.chooser h2{font-size:26px}
+.panel{border:1px solid #dce5f0;border-radius:16px;box-shadow:0 5px 18px #1e3a5f0a}
+.pill,.period{background:#fff;border-color:#dce5f0;color:#475569;border-radius:10px}
+.ghost,.back{color:#2563eb;font-weight:600}
+.overview,.detail,.side,.classview{background:#fff}
+.dim,.classrow,.choice,.mini{background:#fff;border-color:#e0e8f2;color:#203653;border-radius:11px}
+.dim:hover,.classrow:hover,.choice:hover{background:#f2f7ff;border-color:#9bbcf0}
+.dim b,.classrow b,.classrow strong{color:#203653}
+.muted,.schoolhead p,.titleline p{color:#64748b}
+.value{color:#1e3a5f}.base{color:#8b68d8}
+.status{background:#fff4db;color:#946200;border:1px solid #f5dfaa}
+.symbol{border-radius:12px;box-shadow:0 4px 10px #172b4d14}
+.track{background:#e8eef6}
+.obs,.observation{background:#f3f7fc;border:1px solid #e0e8f2;color:#475569;border-radius:12px}
+.obs label{color:#64748b;font-weight:700}
+.side p{color:#52647c}
+.mini.active{background:#edf4ff;border-color:#7da7eb;color:#1d4ed8}
+.kpi{background:#f8faff;border-color:#e0e8f2;border-radius:12px}
+.kpi small{color:#64748b}.kpi b{color:#203653}
+.foot{border-color:#e0e8f2;color:#64748b}
+.note{color:#8291a5}
+button{transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.choice:hover,.dim:hover,.classrow:hover{transform:translateY(-1px)}
+@media (min-width:781px){.detail,.side,.classview{border-radius:16px}}
+
+
+/* FINAL LAYOUT PASS: content-led desktop panels + mobile-first responsive layout */
+:root{
+ --bg:#f3f6f8;--panel:#fff;--panel2:#f7fafb;--line:#dce5e8;
+ --txt:#20313a;--muted:#667780;
+ --H:#e6a23c;--A:#df7180;--P1:#43a88a;--P2:#548acb;--Y:#9271c8
+}
+body{background:#f3f6f8;color:var(--txt)}
+.panel{box-shadow:0 2px 10px rgba(30,55,65,.045);border-radius:14px}
+header{margin-bottom:18px}
+.detailgrid{align-items:start}
+.detail,.side,.classview{height:auto;min-height:0}
+.detail{padding:20px}
+.side{padding:20px;align-self:stretch}
+.detail .big{margin:15px 0 5px}
+.detail .track{margin-bottom:16px}
+.detail .classrows{gap:8px}
+.detail .classrow{min-height:54px;padding:12px 14px}
+.side .obs{margin-top:12px;padding:14px;min-height:0;flex:0 0 auto}
+.side .obs p{margin:8px 0 0;line-height:1.5}
+.side .minis{margin-top:16px}
+.side h3{margin-bottom:8px}
+.side>p{margin:0 0 10px;line-height:1.5}
+.classview{padding:20px}
+.kpis{margin-top:14px}
+.kpi{padding:12px}
+.observation{margin-top:12px;padding:12px}
+
+/* At desktop sizes, panels wrap their content rather than stretching empty space. */
+@media (min-width:781px){
+ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+ .app{height:auto;min-height:100svh;overflow:visible;display:flex;flex-direction:column;padding:14px 24px 22px}
+ header{flex:0 0 auto}
+ .detailgrid{flex:0 0 auto;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);align-items:stretch}
+ .detail,.side,.classview{overflow:visible}
+ .detail .classrows{grid-template-rows:none}
+ .detail .classrow{height:auto}
+ .side .obs{flex:0 0 auto}
+ .overview{flex:0 0 auto}
+ .stage{flex:0 0 auto}
+}
+
+/* Mobile: stack naturally, keep controls thumb-friendly and prevent horizontal overflow. */
+@media (max-width:780px){
+ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+ .app{width:100%;max-width:620px;min-height:100svh;height:auto;overflow:visible;padding:12px 12px 24px}
+ header{margin:0 0 14px;padding:0 0 12px;gap:10px;align-items:center}
+ .brand{gap:9px;min-width:0}
+ .mark{width:36px;height:36px;flex:0 0 36px}
+ .brand h1{font-size:17px}
+ .brand small{font-size:10px}
+ header>div:last-child{display:flex;gap:6px;align-items:center}
+ .pill{padding:8px 9px;font-size:11px;white-space:nowrap}
+ .ghost{font-size:11px;white-space:nowrap}
+ .schoolhead{margin:8px 2px 14px;gap:10px}
+ .schoolhead h2{font-size:22px}
+ .schoolhead p{font-size:11px}
+ .period{padding:8px 9px;font-size:11px}
+ .overview{padding:15px 13px;border-radius:13px}
+ .topline h3{font-size:17px}
+ .stage{display:flex;flex-direction:column;gap:12px;margin:12px auto;width:100%}
+ .ring{width:min(78vw,280px);max-width:280px;max-height:none;margin:0 auto}
+ .ringlist{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%}
+ .dim{min-width:0;padding:10px 9px;gap:8px;grid-template-columns:9px minmax(0,1fr) auto}
+ .dim b{font-size:12px}
+ .dim small{font-size:9px;line-height:1.25}
+ .value{font-size:13px}
+ .foot{margin-top:12px;padding-top:10px;display:block;line-height:1.5}
+ .detailgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+ .detail,.side,.classview{width:100%;padding:15px;border-radius:13px;overflow:visible}
+ .back{display:inline-block;margin:0 0 13px;padding:5px 0;font-size:12px}
+ .titleline{align-items:flex-start;gap:8px}
+ .titleleft{gap:10px;min-width:0}
+ .symbol{width:40px;height:40px;flex:0 0 40px}
+ .titleline h2{font-size:22px;line-height:1.15}
+ .titleline p{font-size:11px;line-height:1.35}
+ .status{font-size:10px;padding:6px 8px;white-space:nowrap}
+ .big{font-size:34px;margin:14px 0 4px;letter-spacing:-1px}
+ .track{height:7px;margin:0 0 16px}
+ .detail h3{font-size:13px;margin:0 0 9px}
+ .detail .classrows{display:grid;grid-template-rows:none;gap:7px}
+ .detail .classrow{display:grid;grid-template-columns:68px minmax(35px,1fr) 42px 9px;gap:7px;min-height:48px;height:auto;padding:9px 9px;border-radius:9px}
+ .detail .classrow b,.detail .classrow strong,.detail .classrow em{font-size:11px}
+ .detail .classrow .track{margin:0;height:6px}
+ .side h3{font-size:16px;margin:0 0 7px}
+ .side>p{font-size:12px;line-height:1.45;margin:0 0 9px}
+ .side .obs{margin:8px 0 0;padding:12px;min-height:0}
+ .side .obs label{font-size:9px}
+ .side .obs p{font-size:11px;line-height:1.45;margin:7px 0 0}
+ .side h3[style*="margin-top"]{margin-top:15px!important}
+ .side .minis{margin-top:9px;gap:6px}
+ .mini{padding:7px 9px;font-size:11px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+ .kpi{padding:10px}
+ .kpi small{font-size:9px}
+ .kpi b{font-size:16px;margin-top:5px}
+ .observation{font-size:11px;line-height:1.5;margin-top:10px;padding:11px}
+ .chooser{width:100%;max-width:100%;margin:5vh auto;padding:20px 16px;max-height:none;overflow:visible}
+ .chooser h2{font-size:23px}
+ .chooser p{font-size:12px}
+ .choices{grid-template-columns:1fr;gap:8px;margin-top:15px}
+ .choice{padding:13px}
+ .schoolchoices{gap:8px;margin-top:14px}
+ .note{font-size:9px;margin-top:12px}
+}
+@media(max-width:380px){
+ .app{padding-left:9px;padding-right:9px}
+ .brand small{display:none}
+ header>div:last-child{gap:4px}
+ .pill{padding:7px;font-size:10px}
+ .ghost{font-size:10px}
+ .ringlist{gap:6px}
+ .dim{padding:9px 7px}
+ .detail .classrow{grid-template-columns:60px minmax(25px,1fr) 38px 8px;gap:5px;padding:8px 7px}
+ .titleline h2{font-size:20px}
+ .status{font-size:9px}
+}
+
+</style><style>
+/* Refreshed visual system: calm teal + warm coral, compact information density. */
+:root{--bg:#f3f6f5;--panel:#ffffff;--panel2:#f5f8f7;--line:#dfe8e5;--txt:#203b3a;--muted:#718381;--H:#e59b35;--A:#e16b72;--P1:#2eaa8a;--P2:#4387c7;--Y:#9270c9}
+body{background:linear-gradient(135deg,#f3f7f6 0%,#eef3f2 100%);color:var(--txt);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{max-width:1440px}
+header{border-bottom-color:#dce7e4}
+.mark{background:#1c7770;border-radius:11px;box-shadow:0 5px 14px #1c777025}
+.brand h1{font-family:inherit;font-size:21px;font-weight:750;letter-spacing:-.6px;color:#203b3a}
+.brand small{color:#7b8d8a}
+.panel{border:1px solid #dce6e3;border-radius:18px;box-shadow:0 8px 24px rgba(33,67,63,.055)}
+.schoolhead h2,.chooser h2,.topline h3,.titleline h2,.side h3{font-family:inherit;font-weight:720;letter-spacing:-.55px;color:#203b3a}
+.schoolhead h2{font-size:27px}
+.ghost,.back{color:#167d75;font-weight:650}
+.ghost:hover,.back:hover{color:#105c57}
+.period,.pill{border-color:#dce7e4;background:#fff;color:#4d6864;border-radius:10px}
+.dim,.classrow,.choice,.mini{background:#fff;border-color:#e0e9e6;color:#294442}
+.dim:hover,.classrow:hover,.choice:hover{background:#f2f8f6;border-color:#b8d4ce}
+.dim{border-radius:12px}
+.dim b,.classrow b,.classrow strong{color:#294442}
+.value{color:#1f625d}
+.base{color:#9270c9}
+.status{background:#fff5df;color:#90641c;border:1px solid #f2e3bd;border-radius:9px;font-weight:650}
+.symbol{border-radius:13px;box-shadow:0 5px 14px rgba(30,70,65,.12)}
+.big{letter-spacing:-1.8px}
+.track{background:#edf2f0;border-radius:99px}
+.classrow{border-radius:11px;min-height:52px}
+.obs,.observation{background:#f4f8f7;border:1px solid #e1ebe8;border-radius:13px}
+.obs label{color:#63817c;font-weight:700}
+.mini{border-radius:9px}
+.mini.active{border-color:#70aaa2;background:#eaf5f2;color:#176e67}
+.kpi{background:#f8fbfa;border:1px solid #e2ebe8;border-radius:13px}
+.chooser{border-radius:20px}
+.note{color:#82918e}
+/* Do not stretch five class rows to fill the entire panel. Keep them compact and scannable. */
+@media (min-width:781px) and (min-height:620px){
+ .detail,.side{padding:22px}
+ .detail .classrows{flex:0 0 auto;grid-template-rows:none;gap:9px}
+ .detail .classrow{height:auto;min-height:56px;padding:11px 13px}
+ .side .obs{flex:0 0 auto;min-height:0;display:block;padding:17px;margin-top:18px}
+ .side .obs p{margin:10px 0 0}
+ .side h3[style*="margin-top"]{margin-top:26px!important}
+ .side .minis{margin-top:14px}
+ .detail .big{margin-top:17px}
+}
+@media (min-width:781px) and (max-height:700px){
+ .detail,.side{padding:15px}
+ .detail .classrow{min-height:46px;padding:8px 10px}
+ .side .obs{padding:12px;margin-top:12px}
+}
+</style>
+
+</head><body><div class="app">
+<header><div class="brand"><div class="mark" aria-label="HAPPY activity rings"><svg viewBox="0 0 40 40" role="img" aria-label="HAPPY activity rings" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke-linecap="round" stroke-width="3.8"><circle cx="20" cy="20" r="16" stroke="#f3b33d" stroke-dasharray="78 23" transform="rotate(-90 20 20)"/><circle cx="20" cy="20" r="12.2" stroke="#e87983" stroke-dasharray="57 20" transform="rotate(-75 20 20)"/><circle cx="20" cy="20" r="8.4" stroke="#42ad8a" stroke-dasharray="39 14" transform="rotate(-100 20 20)"/><circle cx="20" cy="20" r="4.8" stroke="#548bd0" stroke-dasharray="22 9" transform="rotate(-65 20 20)"/></g><circle cx="20" cy="20" r="1.6" fill="#9673cf"/></svg></div><div><h1>HAPPY Explorer</h1><small>School PAL activity experience</small></div></div><div><span class="pill" id="rolepill">Teacher view</span> <button class="ghost" data-action="change-school">Change school</button></div></header>
+<section id="roles" class="panel chooser"><h2>Welcome to HAPPY</h2><p>Select your role to continue. This prototype demonstrates the teacher experience.</p><div class="choices">
+<button class="choice" data-role="State Program Manager"><b>State Program Manager</b><small>State-level programme view</small></button><button class="choice" data-role="District Program Manager"><b>District Program Manager</b><small>District-level programme view</small></button><button class="choice" data-role="Fellow"><b>Fellow</b><small>School support view</small></button><button class="choice" data-role="Teacher"><b>Teacher</b><small>School-level PAL activity</small></button></div></section>
+<section id="schools" class="panel chooser hidden"><button class="back" data-action="back-roles">← Back to roles</button><h2>Select your school</h2><p>Choose a school to explore its HAPPY activity.</p><div class="schoolchoices" id="schoolchoices"></div></section>
+<section id="home" class="hidden"><div class="schoolhead"><div><h2 id="schoolname">Govt. Model Viramgam (GJ-AHM-031)</h2><p>School-level overview · Select a ring or dimension to explore</p></div><select class="period"><option>This week</option><option>This month</option><option>This term</option></select></div>
+<div class="panel overview"><div class="topline"><div><h3>Your school's HAPPY activity</h3><p class="muted">Five dimensions of PAL activity. Start with the rings, then explore each area.</p></div><span class="muted">SELECT TO EXPLORE ↗</span></div><div class="stage"><svg class="ring" viewBox="0 0 340 340" aria-label="Five HAPPY activity rings"><g id="rings"></g><text x="170" y="164" fill="#8b857a" font-size="12" letter-spacing="2" text-anchor="middle">HAPPY</text><text x="170" y="199" fill="#292824" font-size="31" font-weight="800" text-anchor="middle">5</text></svg><div class="ringlist" id="dimlist"></div></div><div class="foot"><span>Health · Attendance · Participation · Performance · Your Growth</span><span>Choose a dimension to continue →</span></div></div></section>
+<section id="dimension" class="detailgrid hidden"><div class="panel detail"><button class="back" data-action="home">← Back to HAPPY overview</button><div class="titleline"><div class="titleleft"><div class="symbol" id="symbol">A</div><div><h2 id="dname">Attendance</h2><p id="dsub">PAL routine and usage</p></div></div><span class="status" id="dstatus">Needs attention</span></div><div class="big" id="dvalue">48%</div><div class="muted" id="dmetric">School-level indicator</div><div class="track" id="dtrack"><span id="dfill"></span></div><h3 style="font-size:13px">Explore by class</h3><div class="classrows" id="classrows"></div></div><aside class="panel side"><h3 id="sideheading">Understanding Attendance</h3><p id="sidedesc"></p><div class="obs"><label>Teacher observation</label><p id="sideobs"></p></div><h3 style="margin-top:20px">Explore another dimension</h3><div class="minis" id="minis"></div></aside></section>
+<section id="class" class="panel classview hidden"><button class="back" data-action="back-dimension">← Back to dimension</button><div class="titleline"><div><h2 id="classname">Class VI</h2><p id="classsub" class="muted">Class-level HAPPY overview</p></div><span class="status" id="classstatus">Needs attention</span></div><div class="kpis" id="classkpis"></div><div class="observation" id="classobs"></div></section>
+<p class="note">Prototype only · Sample figures are illustrative and are not connected to live school data.</p>
+</div>
+<script>
+'use strict';
+const dims=[
+{id:'health',letter:'H',name:'Health',short:'Lab readiness',sub:'Lab readiness and device availability',color:'#f5a623',value:64,status:'Watch',desc:'Is the PAL lab operational and ready for use?',obs:'Review device availability, lab readiness and connectivity in classes where access is inconsistent.',metric:'Active devices',classes:[56,64,60,75,70]},
+{id:'attendance',letter:'A',name:'Attendance',short:'Routine & usage',sub:'PAL routine and usage',color:'#f05268',value:48,status:'Needs attention',desc:'Are PAL sessions happening regularly?',obs:'Review the PAL timetable, session regularity and completeness of attendance reporting.',metric:'PAL attendance indicator',classes:[62,42,71,35,54]},
+{id:'participation',letter:'P1',name:'Participation',short:'Learning time',sub:'Engagement and learning time',color:'#22b786',value:60,status:'Watch',desc:'Are classes actively engaging with PAL activities?',obs:'Look at session duration, completion and consistency of engagement across classes.',metric:'Participation indicator',classes:[69,54,66,58,61]},
+{id:'performance',letter:'P2',name:'Performance',short:'Learning progress',sub:'Class-level learning progress',color:'#4d91e8',value:49,status:'Needs attention',desc:'Are classes demonstrating learning progress?',obs:'Review class-level formative results and identify learning areas that may need support.',metric:'Learning progress indicator',classes:[46,57,52,43,61]},
+{id:'growth',letter:'Y',name:'Your Growth',short:'Progress over time',sub:'School improvement over time',color:'#a76ae8',value:null,status:'Building baseline',desc:'Is the school improving its PAL implementation over time?',obs:'Comparable historical data is not yet available. Growth will be shown once a reliable baseline and subsequent period are available.',metric:'Historical comparison',classes:[null,null,null,null,null]}
+];
+const classNames=['Class III','Class IV','Class V','Class VI','Class VII'];
+const schools=['Govt. Model Viramgam (GJ-AHM-031)','Govt. Primary Dholka (GJ-AHM-001)','Govt. Upper Sanand (GJ-AHM-014)','Govt. Primary Mandal (GJ-AHM-042)','Govt. Primary Ranpur (GJ-AHM-085)','Govt. Upper Daskroi (GJ-AHM-092)'];
+let currentDim='attendance', currentClass=0, selectedSchool=schools[0], selectedRole='Teacher';
+const $=id=>document.getElementById(id);
+function scrollPageToTop(){
+ // Reset both the document and any scrollable application containers after navigation.
+ window.scrollTo({top:0,left:0,behavior:'auto'});
+ document.documentElement.scrollTop=0;
+ document.body.scrollTop=0;
+ document.querySelectorAll('.app, main, section, .detail, .side, .classview').forEach(el=>{
+   if(el.scrollTop) el.scrollTop=0;
+ });
+}
+function show(screen){
+ ['roles','schools','home','dimension','class'].forEach(id=>$(id).classList.toggle('hidden',id!==screen));
+ // Wait until the newly selected screen is visible before resetting the viewport.
+ requestAnimationFrame(()=>requestAnimationFrame(scrollPageToTop));
+}
+function renderSchoolChoices(){ $('schoolchoices').innerHTML=schools.map((school,i)=>`<button class="choice" data-school="${i}"><b>${school.split(' (')[0]}</b><small>${school.match(/\(.+\)/)?.[0]||''}</small></button>`).join(''); }
+function chooseRole(role){selectedRole=role;$('rolepill').textContent=role+' view';renderSchoolChoices();show('schools');}
+function renderHome(){
+ $('schoolname').textContent=selectedSchool;
+ $('rings').innerHTML=dims.map((d,i)=>{const r=130-i*22,c=2*Math.PI*r,p=d.value??0;return `<circle cx="170" cy="170" r="${r}" fill="none" stroke="#e8e3da" stroke-width="13"/><circle data-dim="${d.id}" class="progress" cx="170" cy="170" r="${r}" fill="none" stroke="${d.color}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 170 170)"/>`;}).join('');
+ $('dimlist').innerHTML=dims.map(d=>`<button class="dim" data-dim="${d.id}"><span class="dot" style="background:${d.color}"></span><span><b>${d.name}</b><small>${d.short}</small></span><span class="value ${d.value===null?'base':''}">${d.value===null?'Building baseline':d.value+'%'}</span></button>`).join('');
+}
+function openDimension(id){const d=dims.find(x=>x.id===id);if(!d)return;currentDim=id;
+ $('symbol').textContent=d.letter.startsWith('P')?'P':d.letter;$('symbol').style.background=d.color;$('dname').textContent=d.name;$('dsub').textContent=d.sub;$('dstatus').textContent=d.status;$('dvalue').textContent=d.value===null?'Building baseline':d.value+'%';$('dvalue').style.color=d.color;$('dmetric').textContent=d.metric;$('dtrack').classList.toggle('hidden',d.value===null);$('dfill').style.width=(d.value??0)+'%';$('dfill').style.background=d.color;
+ $('sideheading').textContent='Understanding '+d.name;$('sidedesc').textContent=d.desc;$('sideobs').textContent=d.obs;
+ $('classrows').innerHTML=d.classes.map((v,i)=>`<button class="classrow" data-class="${i}"><strong>${classNames[i]}</strong><span class="track"><span style="width:${v===null?0:v}%;background:${d.color}"></span></span><em>${v===null?'Baseline':v+'%'}</em><span>›</span></button>`).join('');
+ $('minis').innerHTML=dims.map(x=>`<button class="mini ${x.id===id?'active':''}" data-dim="${x.id}"><span style="color:${x.color}">●</span> ${x.letter.startsWith('P')?'P':x.letter}</button>`).join('');show('dimension');
+}
+function openClass(index){currentClass=index;const d=dims.find(x=>x.id===currentDim),name=classNames[index];$('classname').textContent=name;$('classsub').textContent='Class-level HAPPY overview · '+selectedSchool.split(' (')[0];const value=d.classes[index];$('classstatus').textContent=value===null?'Building baseline':value>=65?'On track':value>=50?'Watch':'Needs attention';
+ $('classkpis').innerHTML=dims.map(x=>{const n=x.classes[index],label=n===null?'Building baseline':n+'%';return `<div class="kpi"><small><span style="color:${x.color}">●</span> ${x.name}</small><b style="color:${n===null?'#c7a7ef':x.color}">${label}</b></div>`;}).join('');
+ $('classobs').textContent=value===null?'Comparable historical data is not yet available for this class. Growth will appear after a reliable baseline and a subsequent period are available.':`${name} has a ${d.name.toLowerCase()} indicator of ${value}%. ${d.obs}`;show('class');
+}
+function backToDimension(){openDimension(currentDim);}
+function handleClick(event){const target=event.target.closest('[data-action],[data-role],[data-school],[data-dim],[data-class]');if(!target)return;
+ if(target.dataset.role){chooseRole(target.dataset.role);return;}
+ if(target.dataset.school!==undefined){const i=Number(target.dataset.school);if(Number.isInteger(i)&&schools[i]){selectedSchool=schools[i];renderHome();show('home');}return;}
+ if(target.dataset.dim){openDimension(target.dataset.dim);return;}
+ if(target.dataset.class!==undefined){openClass(Number(target.dataset.class));return;}
+ switch(target.dataset.action){case 'change-school':chooseRole(selectedRole);break;case 'back-roles':show('roles');break;case 'home':show('home');break;case 'back-dimension':backToDimension();break;}
+}
+document.addEventListener('click',handleClick);
+window.addEventListener('pageshow',scrollPageToTop);
+renderHome();show('roles');
+</script></body></html>
+<style>
+/* HAPPY identity: use the five-dimension activity mark in the header and browser tab. */
+.mark{background:#fff!important;border:1px solid #e2e8ef!important;box-shadow:0 3px 9px rgba(32,49,58,.08)!important;padding:5px;overflow:hidden}
+.mark svg{display:block;width:100%;height:100%}
+</style>
